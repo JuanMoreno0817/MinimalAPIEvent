@@ -75,7 +75,7 @@ app.MapPost("/api/bookings", async (BookingRequestDTO request, IHttpClientFactor
         if (!paymentSuccess)
             throw new Exception("Fondos insuficientes en la tarjeta de crédito.");
 
-        return Results.Ok(new { Status = "Éxito", Message = "¡Disfruta el concierto ITM!" });
+        return Results.Ok(new { Status = "Éxito", Message = $"¡Disfruta el concierto ITM! TOTAL PAGO: ${total} COP" });
     }
     catch (Exception ex)
     {
